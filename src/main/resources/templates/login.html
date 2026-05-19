@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --panel-blue: #5b8fc9;
+            --panel-blue2: #3a6fa8;
+            --accent: #7ab3e0;
+            --text-dark: #1e3a5f;
+            --text-muted: #6a90b8;
+            --border: #c5ddf5;
+            --input-bg: #f4f9ff;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #c8e3f8 0%, #ddeeff 50%, #ccd8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(122,179,224,0.35) 0%, transparent 70%);
+            top: -120px; right: -80px;
+            animation: pulse 7s ease-in-out infinite;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            width: 350px; height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(91,143,201,0.2) 0%, transparent 70%);
+            bottom: -80px; left: -60px;
+            animation: pulse 7s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+
+        .container {
+            display: flex;
+            width: 880px;
+            min-height: 540px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(58,111,168,0.25), 0 0 0 1px rgba(255,255,255,0.6);
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Left decorative panel */
+        .panel-left {
+            flex: 1;
+            background: linear-gradient(150deg, var(--panel-blue) 0%, var(--panel-blue2) 100%);
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-left::before {
+            content: '';
+            position: absolute;
+            width: 300px; height: 300px;
+            border: 1.5px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            top: -80px; left: -80px;
+        }
+        .panel-left::after {
+            content: '';
+            position: absolute;
+            width: 220px; height: 220px;
+            border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            bottom: -60px; right: -60px;
+        }
+
+        .dot { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.15); }
+        .dot-1 { width: 12px; height: 12px; top: 28%; left: 15%; animation: floatDot 5s ease-in-out infinite; }
+        .dot-2 { width: 8px; height: 8px; top: 62%; right: 18%; animation: floatDot 5s ease-in-out infinite 1.2s; }
+        .dot-3 { width: 18px; height: 18px; bottom: 22%; left: 28%; animation: floatDot 5s ease-in-out infinite 2.4s; }
+        .dot-4 { width: 6px; height: 6px; top: 45%; right: 35%; animation: floatDot 5s ease-in-out infinite 0.6s; }
+
+        @keyframes floatDot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+
+        /* Big icon illustration */
+        .illus {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .illus-icon {
+            width: 90px; height: 90px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.18);
+            border: 2px solid rgba(255,255,255,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .illus h2 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 1.8rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .illus p {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.88rem;
+            text-align: center;
+            line-height: 1.7;
+            max-width: 220px;
+        }
+
+        .illus-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .illus-dots span {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+        }
+
+        .illus-dots span:first-child {
+            background: rgba(255,255,255,0.9);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Right form panel */
+        .panel-right {
+            flex: 1;
+            background: #ffffff;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header { margin-bottom: 36px; }
+
+        .form-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-header p { color: var(--text-muted); font-size: 0.88rem; }
+
+        .form-group { margin-bottom: 18px; }
+
+        label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 7px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.93rem;
+            color: var(--text-dark);
+            background: var(--input-bg);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(122,179,224,0.2);
+        }
+
+        input::placeholder { color: #b0c8e0; }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--panel-blue) 0%, var(--panel-blue2) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.93rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(58,111,168,0.3);
+        }
+
+        button[type="submit"]:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px rgba(58,111,168,0.35);
+        }
+
+        button[type="submit"]:active { transform: translateY(0); }
+
+        .register-link {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.87rem;
+        }
+
+        .register-link a {
+            color: var(--panel-blue2);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1.5px solid var(--accent);
+            padding-bottom: 1px;
+            transition: color 0.2s;
+        }
+
+        .register-link a:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="panel-left">
+        <div class="dot dot-1"></div>
+        <div class="dot dot-2"></div>
+        <div class="dot dot-3"></div>
+        <div class="dot dot-4"></div>
+
+        <div class="illus">
+            <div class="illus-icon">🔐</div>
+            <h2>Selamat<br>Datang!</h2>
+            <p>Masuk untuk mengakses dashboard dan fitur lengkap akun Anda.</p>
+            <div class="illus-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-right">
+        <div class="form-header">
+            <h2>Masuk Akun</h2>
+            <p>Silakan masukkan kredensial Anda</p>
+        </div>
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Masukkan username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Masukkan password">
+            </div>
+            <button type="submit">Masuk →</button>
+        </form>
+        <div class="register-link">
+            Belum punya akun? <a th:href="@{/register}">Daftar Disini</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
